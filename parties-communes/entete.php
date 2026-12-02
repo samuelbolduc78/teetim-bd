@@ -1,14 +1,25 @@
 <?php
 //obtenir librairie di18n
+session_start();
 include("lib/i18n.lib.php");
 /*****************************************
 		Tableau des codes de langues disponibles
  *****************************************/
 //inclure li sql
 
+//vérifier ou attribuer un panier achat a cet util
+
 include("lib/sql.lib.php");
+include("lib/panier.lib.php");
+
+
 //obtenir connexion site
 $cnx = connexion();
+
+$idPanier = validerPanierSession($cnx);
+//donne panier unique chaque util
+//regarde id et met dans ce panier id
+
 $languesDispo = obtenirlangueDisponible();
 
 /*****************************
