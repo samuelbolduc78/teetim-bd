@@ -1,4 +1,5 @@
 <?php
+
 /** @var stdClass $_ : raccourci pour la section texte de cette page. */
 /** @var string $langue : code de la langue active */
 
@@ -33,8 +34,8 @@ $formatteurMontants = new NumberFormatter($langue, NumberFormatter::CURRENCY);
 				<label for="filtre">Filtrer par thèmes : </label>
 				<select name="filtre" id="filtre">
 					<option value="tous">Tous les produits</option>
-					<?php foreach($themes as $unTheme) : ?>
-								<option <?= ($filtre === $unTheme->id) ? 'selected' : ""; ?> value="<?=$unTheme->id;?>"><?= $unTheme->nom; ?></option>
+					<?php foreach ($themes as $unTheme) : ?>
+						<option <?= ($filtre === $unTheme->id) ? 'selected' : ""; ?> value="<?= $unTheme->id; ?>"><?= $unTheme->nom; ?></option>
 					<?php endforeach; ?>
 
 				</select>
@@ -43,15 +44,15 @@ $formatteurMontants = new NumberFormatter($langue, NumberFormatter::CURRENCY);
 				<label for="tri">Trier par : </label>
 				<select name="tri" id="tri">
 					<!-- //selected == select pour le browser si tri valeur vas a selected et reste selectironner sur aleatoire, sinon rien -->
-					<option <?= ($tri == 'RAND()')?' selected ' : ''; ?> value='RAND()'>Aleatoire</option>
-					<option <?= ($tri == 'ventes DESC')?' selected ' : ''; ?> value="ventes DESC">Meilleur vendeur</option>
-					<option <?= ($tri == 'prix ASC')?' selected ' : ''; ?> value="prix ASC">Prix / ascendant</option>
-					<option <?= ($tri == 'prix DESC')?' selected ' : ''; ?> value="prix DESC">Prix / descendant</option>
+					<option <?= ($tri == 'RAND()') ? ' selected ' : ''; ?> value='RAND()'>Aleatoire</option>
+					<option <?= ($tri == 'ventes DESC') ? ' selected ' : ''; ?> value="ventes DESC">Meilleur vendeur</option>
+					<option <?= ($tri == 'prix ASC') ? ' selected ' : ''; ?> value="prix ASC">Prix / ascendant</option>
+					<option <?= ($tri == 'prix DESC') ? ' selected ' : ''; ?> value="prix DESC">Prix / descendant</option>
 					<!-- deux option albethique martche PASS -->
-					<option <?= ($tri == 'nom ASC')?' selected ' : ''; ?> value="nom ASC">Alpha / ascendant</option>
-					<option <?= ($tri == 'nom DESC')?' selected ' : ''; ?> value="nom DESC">Alpha / descendant</option>
-					<option <?= ($tri == 'dac DESC')?' selected ' : ''; ?> value="dac DESC">Nouveauté</option>
-				</select> 
+					<option <?= ($tri == 'nom ASC') ? ' selected ' : ''; ?> value="nom ASC">Alpha / ascendant</option>
+					<option <?= ($tri == 'nom DESC') ? ' selected ' : ''; ?> value="nom DESC">Alpha / descendant</option>
+					<option <?= ($tri == 'dac DESC') ? ' selected ' : ''; ?> value="dac DESC">Nouveauté</option>
+				</select>
 			</div>
 		</form>
 	</article>
@@ -60,11 +61,12 @@ $formatteurMontants = new NumberFormatter($langue, NumberFormatter::CURRENCY);
 		<?php foreach ($produits as $prd) : ?>
 			<div class="produit">
 				<span class="image">
-					<img src="images/produits/teeshirts/<?= ($prd->fichier_image!=="")? $prd->fichier_image : 'vert.png'; ?>
+					<img src="images/produits/teeshirts/<?= ($prd->fichier_image !== "") ? $prd->fichier_image : 'vert.png'; ?>
 					">
 				</span>
 				<span class="nom"><?= $prd->nom; ?></span>
 				<span class="prix"><?= $formatteurMontants->formatCurrency($prd->prix, 'CAD'); ?></span>
+				<a href="panier-gestion.php?action=ajouter&pid=<?= $prd->id; ?>"><button>Ajouter au panier</button></a>
 			</div>
 		<?php endforeach; ?>
 	</article>

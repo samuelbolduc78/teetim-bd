@@ -11,12 +11,14 @@ include("lib/i18n.lib.php");
 
 include("lib/sql.lib.php");
 include("lib/panier.lib.php");
-
-
-//obtenir connexion site
 $cnx = connexion();
-
 $idPanier = validerPanierSession($cnx);
+//obttenir info detail panier de util (browser)
+$detailPanier = obtenirDetalPanier($cnx, $idPanier);
+//test imprime var detail panier
+//obtenir connexion site
+
+
 //donne panier unique chaque util
 //regarde id et met dans ce panier id
 
